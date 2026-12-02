@@ -1,9 +1,8 @@
 ---
 name: Barbacane
-description: Spec-driven API gateway built in Rust. Point it at your OpenAPI 3.x or AsyncAPI 3.x spec and it becomes your gateway — routing, validation, auth, rate limiting, AI proxying, and an MCP server are all generated from the spec, with no separate gateway DSL to maintain.
+description: Spec-driven API gateway built in Rust. Point it at your OpenAPI 3.x or AsyncAPI 3.x spec and it becomes your gateway, enforcing it on every request. Routing, request validation, authentication, rate limiting and a web application firewall are all declared in the spec, with no separate gateway DSL to maintain.
 categories:
   - gateways
-  - mcp
   - security
   - data-validators
 link: https://barbacane.dev
@@ -33,28 +32,23 @@ featuredArticles:
   - title: 'Authorization at the gateway: CEL and OPA for policy-driven access control'
     url: https://barbacane.dev/blog/authorization-at-the-gateway/
     date: 2026-02-14
-  - title: 'What is an MCP gateway? The category every API team will need in 2026'
-    url: https://barbacane.dev/blog/what-is-an-mcp-gateway/
-    date: 2026-04-23
 ---
 
 ## Overview
 
-Barbacane is a spec-driven API gateway that compiles OpenAPI 3.x and AsyncAPI 3.x specifications into portable, signed `.bca` artifacts. Routing, validation, auth, rate limiting, AI policy, and MCP exposure are all declared inline on operations via `x-barbacane-*` extensions, so the spec is the single source of truth for gateway behaviour — no separate gateway DSL, no drift between docs and infrastructure.
+Barbacane is a spec-driven API gateway that compiles OpenAPI 3.x and AsyncAPI 3.x specifications into portable, signed `.bca` artifacts. Routing, validation, authentication, rate limiting and the web application firewall are declared inline via `x-barbacane-*` extensions, so the spec is the single source of truth for gateway behaviour: no separate gateway DSL, no drift between docs and infrastructure.
 
 ## Features
 
-- **Spec-as-config** — OpenAPI / AsyncAPI compiled into a sealed artifact; secrets resolved at runtime via `env://` and `file://` references.
-- **AI gateway** — `ai-proxy` dispatcher unifies OpenAI, Anthropic and Ollama with provider fallback, plus middlewares for prompt guarding, response redaction, token-based rate limiting, and per-call cost tracking.
-- **MCP server** — every operation in the spec is automatically exposed as a Model Context Protocol tool at `POST /__barbacane/mcp`, behind the same auth, rate-limit and validation chain.
-- **Multi-spec compilation** — merge several OpenAPI / AsyncAPI files into one validated artifact for microservice gateways.
-- **Validation** — request and response validation against JSON Schema (body, path, query, headers) with strict mode and detailed RFC 9457 problem responses.
-- **Plugin system** — 34 official middleware and dispatcher plugins (JWT/OIDC/API key/basic auth, CEL and OPA authorization, redirect, fire-and-forget, S3 dispatcher with SPA fallback, …); custom plugins in any language compiling to WebAssembly, sandboxed via Wasmtime.
-- **Web application firewall** — ModSecurity/CRS-compatible engine inspecting requests and responses inline, including the libinjection SQLi and XSS classifiers, enabled per operation from the spec.
-- **Edge-ready** — stateless data plane, separate control plane handling compilation, artifact distribution, and hot-reload; remote plugin loading over HTTPS.
-- **Local DX** — `barbacane dev` watches your spec and hot-reloads on save; `barbacane init` scaffolds a project.
-- **Observable** — Prometheus metrics, structured JSON logs, distributed tracing (W3C Trace Context, OTLP).
-- **Secure by default** — memory-safe Rust runtime, TLS via Rustls (FIPS-ready via aws-lc-rs), sandboxed WASM plugins.
+- **Spec-as-config**: OpenAPI / AsyncAPI compiled into a signed, sealed artifact that the data plane verifies before it serves; secrets resolved at runtime via `env://` and `file://` references.
+- **Multi-spec compilation**: merge several OpenAPI / AsyncAPI files into one validated artifact for microservice gateways.
+- **Validation**: requests validated against the spec's JSON Schemas (body, path, query, headers, cookies, forms), with RFC 9457 problem responses.
+- **Plugin system**: 29 official middleware and dispatcher plugins (JWT, OIDC, OAuth2, API key, basic and LDAP auth, CEL and OPA authorization, caching, rate limiting, redirect, fire-and-forget, Kafka, NATS, Lambda and S3 dispatchers, …); custom plugins via the Rust SDK or the documented ABI, compiled to WebAssembly and sandboxed in Wasmtime, each limited to the host functions it declares.
+- **Web application firewall**: ModSecurity/CRS-compatible engine inspecting requests and responses inline, including the libinjection SQLi and XSS classifiers, enabled per operation from the spec.
+- **Edge-ready**: stateless data planes that keep serving without the control plane, which compiles, distributes and hot-reloads artifacts and detects drift; plugins fetched over HTTPS at compile time, optionally pinned by SHA-256.
+- **Local DX**: `barbacane dev` watches your spec and hot-reloads on save; `barbacane init` scaffolds a project.
+- **Observable**: Prometheus metrics, structured JSON logs, OpenTelemetry traces (W3C Trace Context, OTLP export).
+- **Secure by default**: memory-safe Rust runtime, signed artifacts, TLS via Rustls (FIPS-ready via aws-lc-rs), sandboxed WASM plugins.
 
 ## Usage
 
@@ -66,7 +60,9 @@ cd my-api
 # Local dev with hot-reload
 barbacane dev
 
-# Production: explicit compile-and-serve
-barbacane compile -m barbacane.yaml -o api.bca
-barbacane serve --artifact api.bca --listen 0.0.0.0:8080
+# Production: sign at compile time, verify before serving
+barbacane key generate --out signing.pk8
+BARBACANE_SIGNING_KEY=signing.pk8 barbacane compile -m barbacane.yaml -o api.bca
+BARBACANE_TRUSTED_PUBKEY="$(barbacane key public --key signing.pk8)" \
+  barbacane serve --artifact api.bca --listen 0.0.0.0:8080
 ```
