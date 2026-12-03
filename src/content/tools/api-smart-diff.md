@@ -6,6 +6,7 @@ description: |
   JSON Schema, GraphQL and Protocol Buffers, in Node.js or the browser.
 categories:
   - breaking-changes
+  - misc
 link: https://udamir.github.io/api-smart-diff/
 languages:
   typescript: true

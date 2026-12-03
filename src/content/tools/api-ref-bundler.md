@@ -5,6 +5,7 @@ description: |
   description into one document, or dereference it, in Node.js or the browser.
 categories:
   - parsers
+  - converters
   - misc
 link: https://www.npmjs.com/package/api-ref-bundler
 languages:

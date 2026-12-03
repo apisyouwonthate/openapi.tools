@@ -6,7 +6,7 @@ description: |
   classified as breaking, risky, non-breaking, deprecated or annotation.
 categories:
   - breaking-changes
-  - misc
+  - docs
 link: https://udamir.github.io/api-diff-viewer/
 languages:
   typescript: true

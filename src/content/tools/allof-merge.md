@@ -5,6 +5,8 @@ description: |
   easier to read schemas without allOf, safely: contradictions, $ref siblings,
   nullable and cycles are handled per specification.
 categories:
+  - converters
+  - parsers
   - misc
 link: https://www.npmjs.com/package/allof-merge
 languages:
