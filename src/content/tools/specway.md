@@ -1,16 +1,17 @@
 ---
 name: 'Specway'
-description: 'API documentation platform with live OpenAPI spec sync, AI chatbot, breaking change detection, and interactive playground.'
+description: 'Hosted API reference docs from an OpenAPI or Swagger 2.0 file, with a request playground, spec sync, a changelog, llms.txt and a read-only MCP server.'
 categories:
   - docs
-languages: { 'TypeScript': true }
+  - mcp
+languages: { 'saas': true }
 link: 'https://specway.com'
 oaiSpecs:
   oas: true
   overlays: false
   arazzo: false
 oasVersions:
-  v2: false
+  v2: true
   v3: true
   v3_1: true
   v3_2: false
@@ -18,22 +19,22 @@ oasVersions:
 
 ## Overview
 
-Specway is an API documentation platform that keeps your docs automatically in sync with your OpenAPI spec. Import a spec URL and get beautiful, interactive documentation with an AI-powered chatbot, breaking change detection, and an API playground — in under 60 seconds.
+Specway hosts API reference docs generated from an OpenAPI 3.x or Swagger 2.0 file. Paste a spec URL, paste the JSON or YAML, or upload a file, and each endpoint gets its own page with parameters, request body, responses and a playground that sends real requests.
 
 ## Features
 
-- **Live sync** — Point Specway at your OpenAPI spec URL and docs auto-update when your API changes
-- **AI chatbot** — Trained on your docs, answers developer questions instantly
-- **Breaking change detection** — Get alerts via Slack, email, or webhook when your API introduces breaking changes
-- **Interactive playground** — Developers can test API calls directly from the docs
-- **Custom branding** — Custom domains, logos, and color schemes
-- **MCP server generation** — Turn your API into tools for Claude, ChatGPT, and other AI agents
-- **CLI tool** — Validate specs, preview docs locally, and publish from CI/CD pipelines
+- **Spec sync:** re-reads the spec URL on demand, once a day, or from CI through a sync URL, and reports which endpoints were added, changed and removed.
+- **Changelog:** every applied sync is listed automatically, with RSS. Teams can add their own posts.
+- **Playground:** send a real request from the docs page, including to APIs that send no CORS headers.
+- **Code samples:** cURL, Node, Python, Ruby and PHP.
+- **For AI agents:** every docs site serves `/llms.txt` and `/mcp.json` and runs a read-only MCP server at its docs URL plus `/mcp`.
+- **Versions, guides and recipes:** several versions per API, extra guide pages, and step-by-step recipes.
+- **Docs assistant and private docs:** on the paid plan, a chat box that answers from the spec, and docs limited to a password, invited readers or team SSO.
 
 ## Usage
 
 1. Sign up at [specway.com](https://specway.com)
-2. Import your OpenAPI spec (paste URL or upload file)
-3. Customize branding and publish
+2. Import your OpenAPI spec (URL, paste or upload)
+3. Set your logo, colors and domain, then publish
 
-Free tier available: 1 API, 1,000 views/month, 50 AI credits.
+Free for 1 API and 1,000 page views a month. Premium is $39/month for your own domain, unlimited APIs, private docs and team SSO.
