@@ -4,7 +4,7 @@ description: A comprehensive API lifecycle management solution based on Apache A
 categories:
   - docs
   - gateways
-link: https://api7.ai/demos
+link: https://api7.ai/enterprise
 languages:
   lua: true
 oasVersions:
