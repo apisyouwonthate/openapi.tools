@@ -17,7 +17,7 @@ oasVersions:
   v2: true
   v3: true
   v3_1: true
-  v3_2: false
+  v3_2: true
 ---
 
 ## Overview
@@ -29,7 +29,7 @@ oasVersions:
 - Dereference: replace every reference with its target, cycles included
 - Bundle: copy external targets into one self-contained document
 - Resolve: list every document a workflow depends on
-- Arazzo 1.0.0, 1.0.1, and 1.1.0; OpenAPI 2.0, 3.0, and 3.1
+- Arazzo 1.0.0, 1.0.1, and 1.1.0; OpenAPI 2.0, 3.0, 3.1, and 3.2
 
 ## Usage
 

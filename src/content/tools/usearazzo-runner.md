@@ -1,6 +1,6 @@
 ---
 name: UseArazzo Runner
-description: TypeScript/JavaScript runner for Arazzo 1.0.0, 1.0.1, and 1.1.0 workflows against OpenAPI 2.0, 3.0, and 3.1 APIs, with authentication per API and a typed event stream for tracing.
+description: TypeScript/JavaScript runner for Arazzo 1.0.0, 1.0.1, and 1.1.0 workflows against OpenAPI 2.0, 3.0, 3.1, and 3.2 APIs, with authentication per API and a typed event stream for tracing.
 categories:
   - testing
 link: https://usearazzo.com/docs/runner/
@@ -16,7 +16,7 @@ oasVersions:
   v2: true
   v3: true
   v3_1: true
-  v3_2: false
+  v3_2: true
 ---
 
 ## Overview
