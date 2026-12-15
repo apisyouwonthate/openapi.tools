@@ -15,7 +15,7 @@ badges:
 oaiSpecs:
   oas: true
   overlays: false
-  arazzo: false
+  arazzo: true
 oasVersions:
   v2: false
   v3: true
@@ -33,6 +33,7 @@ Routebase unifies the API lifecycle around one OpenAPI description. Documentatio
 - Documentation portals generated from the description, on your own custom domain
 - Mock servers generated straight from the description, with custom rules and proxy mode
 - Contract testing that validates live responses against the description and flags drift
+- Multi-step test scenarios that export and import as Arazzo workflows
 - Scheduled monitoring with field-level breaking-change detection
 - Spec branches with review and merge, plus breaking-change checks
 - Built-in Model Context Protocol (MCP) server for AI-agent access
