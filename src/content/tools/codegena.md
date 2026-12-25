@@ -27,6 +27,7 @@ generation scope.
 
 ## Features
 
+- Extend code generation with [custom plugins](https://codegena.dev/docs/guide/extend-and-contributing/create-own-plugin).
 - Generate types for request bodies, parameters, response bodies, and headers.
 - Output one TypeScript file or a tree of files grouped by API domain.
 - Generate precompiled Ajv validators and type guards with the optional Ajv plugin.
@@ -37,9 +38,15 @@ With Node.js 22 or later and npm 11 or later, run the published CLI against
 the Swagger Petstore example.
 
 ```sh
-npx --yes oas3ts@4.0.0-alpha.6.0 convert https://petstore3.swagger.io/api/v3/openapi.json --mode=singleFile -o ./generated
+npx --yes @codegena/oas3-typescript@v4-latest convert https://petstore3.swagger.io/api/v3/openapi.json --mode=singleFile -o ./generated
 ```
 
 This writes `./generated/types.ts`. You can also pass a path to a local YAML
 or JSON file. [CLI documentation](https://codegena.dev/docs/guide/cli) ·
 [Browser Playground](https://codegena.dev/playground)
+
+## Roadmap
+
+Upcoming plugins include typed HTTP clients for Axios, Ky, and Undici, plus
+TanStack Query helpers for frameworks such as React.
+[Codegena roadmap](https://codegena.dev/docs/roadmap-and-status)
