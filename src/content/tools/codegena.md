@@ -1,6 +1,6 @@
 ---
 name: Codegena
-description: Generate TypeScript types from OpenAPI and JSON Schema, with an optional plugin for precompiled Ajv validators.
+description: 'Open-source TypeScript type generator for OpenAPI and JSON Schema, built for complex schemas and extensible with custom plugins.'
 categories:
   - code-generators
 languages:
@@ -20,33 +20,33 @@ oasVersions:
 
 ## Overview
 
-Codegena is an open-source generator for OpenAPI 3.0, 3.1, and 3.2 and
-standalone JSON Schema. It generates TypeScript declarations for schemas and
-HTTP operations. Webhook and callback operations are outside the current
-generation scope.
+Codegena generates TypeScript types from OpenAPI 3.0, 3.1, and 3.2 and
+standalone JSON Schema. Run it from the CLI, integrate it as a library,
+or try it in the [browser Playground](https://codegena.dev/playground).
 
-## Features
+The [side-by-side generator comparison](https://codegena.dev/docs/overview/comparisons)
+shows what Codegena and other tools generate from the same schemas, including
+recursive references, unions, and patterned property names.
 
-- Extend code generation with [custom plugins](https://codegena.dev/docs/guide/extend-and-contributing/create-own-plugin).
-- Generate types for request bodies, parameters, response bodies, and headers.
-- Output one TypeScript file or a tree of files grouped by API domain.
-- Generate precompiled Ajv validators and type guards with the optional Ajv plugin.
+## Custom plugins
+
+You can [write your own plugins](https://codegena.dev/docs/guide/extend-and-contributing/create-own-plugin)
+to modify the generated TypeScript or generate additional files.
+
+## Roadmap
+
+Typed HTTP client generation for Axios, Ky, and Undici is in development,
+along with TanStack Query helpers for frameworks such as React.
+[See the Codegena roadmap](https://codegena.dev/docs/roadmap-and-status).
 
 ## Usage
 
-With Node.js 22 or later and npm 11 or later, run the published CLI against
-the Swagger Petstore example.
+Generate TypeScript types from the Swagger Petstore example. Requires
+Node.js 22+ and npm 11+.
 
 ```sh
 npx --yes @codegena/oas3-typescript@v4-latest convert https://petstore3.swagger.io/api/v3/openapi.json --mode=singleFile -o ./generated
 ```
 
-This writes `./generated/types.ts`. You can also pass a path to a local YAML
-or JSON file. [CLI documentation](https://codegena.dev/docs/guide/cli) ·
-[Browser Playground](https://codegena.dev/playground)
-
-## Roadmap
-
-Upcoming plugins include typed HTTP clients for Axios, Ky, and Undici, plus
-TanStack Query helpers for frameworks such as React.
-[Codegena roadmap](https://codegena.dev/docs/roadmap-and-status)
+The command writes `./generated/types.ts`.
+[CLI documentation](https://codegena.dev/docs/guide/cli)
