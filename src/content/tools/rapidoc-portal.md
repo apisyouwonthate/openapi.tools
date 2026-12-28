@@ -1,17 +1,13 @@
 ---
-name: RapiDoc Portal & CLI
-description: Builds a static developer portal from OpenAPI descriptions and Markdown guides, with a CLI to preview, validate, lint, bundle, and mock descriptions and to serve them as MCP tools.
+name: RapiDoc Portal
+description: Builds a static developer portal from OpenAPI descriptions, Arazzo workflows and Markdown guides, with search, pre-rendered API reference pages, and optional sign-in with per-page access rules.
 categories:
   - docs
-  - mocking
   - mcp
-  - schema-validators
 link: https://portal.rapidocui.com/
 languages:
   nodejs: true
   cli: true
-  python: true
-  csharp: true
 repo: https://github.com/rapi-doc/RapiDoc
 oaiSpecs:
   oas: true
@@ -23,11 +19,11 @@ oasVersions:
   v3_2: true
 ---
 
-The RapiDoc family of packages, built around the [RapiDoc](https://rapidocui.com/) web component. `npm create rapidoc` or `rapidoc init` starts a portal from the OpenAPI descriptions already in a folder.
+A docs-as-code developer portal built around the [RapiDoc](https://rapidocui.com/) web component. `npm create rapidoc` or `rapidoc init` starts a portal from the OpenAPI descriptions already in a folder; `rapidoc dev` previews it and `rapidoc build` writes a static site.
 
-- `@rapidoc/cli` (`rapidoc`): `dev` and `build` a portal, `preview` one description with live reload, `validate`, `lint`, `bundle` multi-file descriptions, `mock`, `mcp export` / `mcp serve`, and `migrate` from Redocly or Zudoku projects.
-- `@rapidoc/portal`: the portal engine, with Markdoc guides, search, pre-rendered API reference pages and per-page access rules.
-- `@rapidoc/mock`: a mock server for every API in the portal, using examples or generated data, with request validation and OAuth scope checks.
-- `@rapidoc/server`: serves a built portal with OpenID Connect sign-in.
-- `@rapidoc/mcp`: turns OpenAPI and Arazzo descriptions into MCP tools.
-- Integrations that serve RapiDoc from an existing app or docs site: Express, Fastify, Hono, Starlight, VitePress, Docusaurus, FastAPI/Starlette (PyPI `rapidoc`) and ASP.NET Core (NuGet `RapiDoc.AspNetCore`).
+- `@rapidoc/portal`: the portal engine, with Markdown and Markdoc guides, search, API reference pages pre-rendered at build time, and Arazzo workflows drawn in guides with [RapiFlow](https://flow.rapidocui.com/).
+- `@rapidoc/server` (`rapidoc serve`): serves a built portal with OpenID Connect sign-in and per-page access rules.
+- MCP: the build turns each API's operations and each Arazzo workflow into MCP tools; `rapidoc serve` hosts them at `/mcp`, with the reader's own access.
+- `rapidoc migrate`: moves a Redocly or Zudoku project to RapiDoc Portal.
+
+The [RapiDoc CLI](https://rapidocui.com/docs/cli/), [RapiMock](https://mock.rapidocui.com/) and the [framework integrations](https://rapidocui.com/docs/integrations/) work with a portal and have their own entries.
