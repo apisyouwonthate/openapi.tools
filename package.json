@@ -66,7 +66,7 @@
     "globals": "^17.15.1",
     "knip": "^6.58.0",
     "open-graph-scraper": "^6.14.2",
-    "oxfmt": "^0.84.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.99.0",
     "tailwindcss": "^4.3.5",
     "typescript": "6.0.3",
