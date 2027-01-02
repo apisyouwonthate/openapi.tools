@@ -6,6 +6,8 @@ categories:
   - mocking
   - testing
   - monitoring
+  - breaking-changes
+  - security
   - mcp
 link: https://routebase.dev/
 languages:
